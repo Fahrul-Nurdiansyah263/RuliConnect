@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import { notFound } from 'next/navigation';
 import ProfileView from '@/components/ProfileView';
 import { supabase } from '@/lib/supabase';
