@@ -13,11 +13,11 @@ import NextImage from 'next/image';
 import { useConversations } from '@/hooks/useConversations';
 
 const navItems = [
-  { id: 'feed',    icon: <Globe size={20} />,          label: 'Feed Aman' },
-  { id: 'people',  icon: <Users size={20} />,          label: 'Koneksi' },
-  { id: 'chat',    icon: <MessageCircle size={20} />,  label: 'Pesan' },
-  { id: 'vault',   icon: <Lock size={20} />,           label: 'Brankas Data' },
-  { id: 'profile', icon: <User size={20} />,           label: 'Profil Saya' },
+  { id: 'feed', icon: <Globe size={20} />, label: 'Feed Aman' },
+  { id: 'people', icon: <Users size={20} />, label: 'Koneksi' },
+  { id: 'chat', icon: <MessageCircle size={20} />, label: 'Pesan' },
+  { id: 'vault', icon: <Lock size={20} />, label: 'Brankas Data' },
+  { id: 'profile', icon: <User size={20} />, label: 'Profil Saya' },
 ];
 
 export default function DashboardLayout() {
@@ -92,11 +92,10 @@ export default function DashboardLayout() {
             <button
               key={item.id}
               onClick={() => handleTabChange(item.id)}
-              className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all cursor-pointer ${
-                activeTab === item.id
+              className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all cursor-pointer ${activeTab === item.id
                   ? 'bg-[#3b82f6] text-white shadow-lg shadow-blue-500/20'
                   : 'text-zinc-500 hover:bg-white/5 hover:text-white'
-              }`}
+                }`}
             >
               {item.icon}
               <span className="font-bold text-xs uppercase tracking-widest">{item.label}</span>
@@ -143,32 +142,36 @@ export default function DashboardLayout() {
             </button>
             <div
               onClick={() => handleTabChange('profile')}
-              className={`h-10 w-10 rounded-full border-2 cursor-pointer transition-all flex items-center justify-center font-heading font-bold text-xs ${
-                activeTab === 'profile'
+              className={`h-10 w-10 rounded-full border-2 cursor-pointer transition-all flex items-center justify-center font-heading font-bold text-xs ${activeTab === 'profile'
                   ? 'border-[#3b82f6] bg-[#3b82f6]/10 text-[#3b82f6]'
                   : 'border-white/10 bg-[#18181b]'
-              }`}
+                }`}
             >
-              {profile.avatar_url && (
-                          <NextImage
-                            src={profile.avatar_url}
-                            alt="avatar"
-                            width={800}
-                            height={400}
-                            className="w-full rounded-xl object-cover max-h-72 border border-white/5"
-                          />
-                        )}
+              {user.profiles?.avatar_url ? (
+                <NextImage
+                  src={user.profiles.avatar_url}
+                  alt={user.profiles?.username || 'avatar'}
+                  width={36}
+                  height={36}
+                  unoptimized
+                  className="w-9 h-9 rounded-full object-cover border border-white/10"
+                />
+              ) : (
+                <div className="w-9 h-9 rounded-full bg-[#3b82f6]/10 border border-[#3b82f6]/20 flex items-center justify-center text-[10px] font-heading font-bold text-[#3b82f6]">
+                  {user.profiles?.username?.slice(0, 2).toUpperCase() || 'AN'}
+                </div>
+              )}
             </div>
           </div>
         </header>
 
         <div className="max-w-5xl w-full mx-auto p-4 lg:p-8">
           <AnimatePresence mode="wait" >
-            {activeTab === 'feed'    && <FeedTab currentUser={user} />}
-            {activeTab === 'people'  && <PeopleTab currentUser={user} />}
-            {activeTab === 'chat'    && <ChatTab currentUser={user} />}
+            {activeTab === 'feed' && <FeedTab currentUser={user} />}
+            {activeTab === 'people' && <PeopleTab currentUser={user} />}
+            {activeTab === 'chat' && <ChatTab currentUser={user} />}
             {activeTab === 'profile' && <ProfileTab user={user} profile={profile} initials={initials} />}
-            {activeTab === 'vault'   && <VaultTab />}
+            {activeTab === 'vault' && <VaultTab />}
           </AnimatePresence>
         </div>
       </div>

@@ -31,13 +31,18 @@ export default function ProfileTab({ user, profile, initials }) {
       exit={{ opacity: 0, y: -20 }}
       className="flex flex-col items-center justify-center py-20 space-y-6"
     >
-      {profile.avatar_url && (
-                  <Image
-                    src={profile.avatar_url}
-                    alt="post"
-                    className=" rounded-full object-cover w-50 h-50 border border-white/5"
-                  />
-                )}
+      {user.profiles?.avatar_url ? (
+        <NextImage
+          src={user.profiles.avatar_url}
+          alt={user.profiles?.username || 'avatar'}
+          unoptimized
+          className="w-20 h-20 text-2xl rounded-full object-cover border border-white/10"
+        />
+      ) : (
+        <div className="w-20 h-20 text-2xl rounded-full bg-[#3b82f6]/10 border border-[#3b82f6]/20 flex items-center justify-center font-heading font-bold text-[#3b82f6]">
+          {user.profiles?.username?.slice(0, 2).toUpperCase() || 'AN'}
+        </div>
+      )}
       <div className="text-center space-y-1">
         <p className="font-heading font-extrabold uppercase italic text-xl">{profile?.username || 'Pengguna'}</p>
         <p className="font-heading font-extrabold text-xl">{profile?.bio}</p>
