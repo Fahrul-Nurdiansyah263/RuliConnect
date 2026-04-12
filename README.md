@@ -4,7 +4,7 @@
 
 ## 🚀 About The Project
 
-**RuliConnect** adalah platform konsep media sosial yang berfokus pada **privasi pengguna dan kesehatan digital**.
+**RuliConnect** adalah platform konsep media sosial yang berfokus pada **privasi pengguna digital**.
 
 Berbeda dengan platform sosial media konvensional yang mengandalkan:
 - data mining
