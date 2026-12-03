@@ -1,0 +1,47 @@
+name: Supabase Keepalive
+
+on:
+  schedule:
+    - cron: '0 0 */3 * *'   # jam 00:00 UTC, tiap 3 hari
+  workflow_dispatch:         # biar bisa dites manual
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install supabase-js
+        run: npm install --no-save @supabase/supabase-js
+
+      - name: Insert activity log
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          cat > keepalive.mjs <<'EOF'
+          import { createClient } from "@supabase/supabase-js";
+
+          const url = process.env.SUPABASE_URL;
+          const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+
+          if (!url || !key) {
+            console.error("Secret SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY belum di-set");
+            process.exit(1);
+          }
+
+          const supabase = createClient(url, key);
+          const { error } = await supabase
+            .from("activity_log")
+            .insert({ message: "keepalive" });
+
+          if (error) {
+            console.error("Gagal insert:", error);
+            process.exit(1);
+          }
+
+          console.log("Keepalive OK");
+          EOF
+          node keepalive.mjs
